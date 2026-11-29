@@ -16,6 +16,7 @@ Canonical across this repo, the execution-node repos and https://ivandemurard.co
 
 - Aetherix (F&B node): Built — private repo, 0 real users, staging on Fly.io.
 - Decision Ledger (one row per recommendation: context → recommendation → manager response → measured outcome): Built — inside the F&B node. Never "self-improving": the record is Built, the learning is not demonstrated.
+- Delivery inside the hotel's own tools (WhatsApp for the manager; the hotel's own agent over MCP; no new dashboard): Built — staging, fictional hotel, 0 real users. Replies and decisions return to the Decision Ledger. Writing to the PMS and scheduling are not part of this claim.
 - Aetherix forecast: Shadow-mode — benchmarked on real public data, no manager decision delivered on it yet.
 - Tacet (environment node): Built — public repo, paused / maintenance mode since July 2026.
 - Anima (guest node): Synthetic PoC — DPIA-gated, never run on a real guest.
