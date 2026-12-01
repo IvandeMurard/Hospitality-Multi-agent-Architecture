@@ -30,7 +30,7 @@ One name per thing, on every surface. A surface that says something different is
 
 Names
 
-- Project: Hospitality Multi-agent Architecture (repository: Hospitality-Multi-agent-Architecture). "Hospitality Agentic Mesh" is the former repository name, not a current name.
+- Project: Hospitality Multi-agent Architecture (repository: Hospitality-Multi-agent-Architecture). "Hospitality Agentic Mesh" is the former repository name, not a current name; the project was formerly called "the Mesh".
 - Nodes: Aetherix (F&B node), Anima (guest node), Peritia (house-knowledge node), Tacet (environment node), Orchestrator. Use the node name, then its role in parentheses on first mention, exactly as in the list above.
 - Decision Ledger: one row per recommendation (context → recommendation → manager response → measured outcome). Built, inside the F&B node, 0 real users. Former names: outcome-tracked operational history, decision log, decision records. Never "self-improving".
 - Learning loop: what changes from Decision Ledger rows, always approved by a named person. Built, never run on real data. Former names: closed loop, feedback loop.
