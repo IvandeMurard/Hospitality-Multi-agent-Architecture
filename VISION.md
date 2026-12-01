@@ -116,6 +116,46 @@ concrete signals would falsify it:
 None of the three has happened as of this writing. If one does, this paragraph is wrong, and the
 response isn't to argue with the evidence — it's to say so and revisit the thesis.
 
+## The closest adjacent product: Toqan (Prosus)
+
+*Read on 2026-11-30 from public material only: Toqan's product site, two Prosus articles, and the
+Prosus Ventures × Dashmote Restaurant Technology Report 2026. Everything attributed to Toqan below
+is company-reported. None of it was observed running, and none of it is independently verified.*
+
+**What it is.** An AI agent for restaurant owners, built by Prosus. Per its product site it connects
+to a restaurant's POS, suppliers, scheduling tools and delivery platforms, drafts staff schedules,
+prepares inventory orders, handles reviews and marketing, and flags operational issues. "Toqan
+suggests, you decide. Nothing is automatically implemented without your approval." The site offers
+a free pilot with early access. Prosus reports 40,000+ restaurants signed up in Brazil, among iFood
+partners, after a pilot of 3,800+. Sign-ups are not usage. The customer results it cites (overtime
+−60 %, €21,000 a month saved) come with no stated baseline.
+
+**What it shares with this project.** Approve-before-action, which this page already lists as no
+longer a separator. Staffing and ordering as use cases. A conversational, WhatsApp-style way in.
+
+**Where it differs, as far as the public material shows.**
+
+- *Target and reach.* Restaurants, linked to delivery marketplaces, with distribution through
+  iFood and Just Eat Takeaway. The material read mentions no hotel and no PMS. This project has no
+  distribution and no marketplace data.
+- *Evidence.* The site says Toqan is "continuously analyzing, predicting, and executing". No
+  forecast accuracy is published, and no outcome record is described. What the material does not
+  show is not proof that it does not exist.
+
+**What this does and does not change here.**
+
+- *Central bet, signal 3.* As written (a vertical vendor integrating into a PMS), it is not
+  triggered: Toqan is not integrated into a PMS and does not target hotels in what was read. It is
+  the nearest thing to it, so it gets re-read before this page is next dated.
+- *The agent-booking premise.* The same report says booking through AI assistants is "live but
+  small" and that most AI use stops at finding a restaurant. It does not support the idea that more
+  agent-originated bookings would make forecasting more valuable now.
+- *Any advantage over Toqan* from PMS context or from the Decision Ledger is **Research**:
+  untested, and the ledger still holds synthetic rows (see above).
+
+**Not decided here.** How this project positions itself against Toqan is an open owner decision.
+This section records what is known and where it comes from, not what to say about it.
+
 ## What this page is not
 
 It doesn't say *how* the loop works — no decision-emission schema, no signal contract, no
