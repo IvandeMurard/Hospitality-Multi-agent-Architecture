@@ -18,7 +18,7 @@ day, on real restaurant data. What does not commoditize is what sits around the 
 The order matters. Persistent agent memory became commodity infrastructure during 2026 — the
 storage is not the asset, and a claim resting on "we have memory" would be resting on a library
 anyone can install. The asset is the four bullets above it: a record of what was recommended,
-what happened, which human overrode it, and who was right.
+who or what decided on it, the reason when one was given, and what actually happened.
 
 That object has a name here: the **Decision Ledger**. The rename was not cosmetic. "Memory"
 names the storage, which is the commodity; the ledger names the *linkage* — each recommendation
@@ -73,6 +73,25 @@ claim, which is why the outline below is stated as a thesis and not as a result:
   a DPIA. Stating it the looser way made this page read as stricter than the project actually
   is, which is its own kind of inaccuracy. We consider the privacy posture part of the product,
   not a compliance tax: a guest-cognition system a hotel cannot legally deploy is worthless.
+
+**What the layers cover across a stay.** Anima is a guest memory, not a digital twin: it holds
+what was said and what happened, not a model of the person. *During* the stay, requests,
+interactions and events stated or recorded while the guest is in house live in working memory.
+*After* it, a short episodic tail remains, and only preferences stated or repeatedly confirmed
+reach semantic memory. *Before* arrival — **Design**, not in the PoC — anticipation draws on
+booking data and situational context only: local transit disruption, events, weather. Tacet
+produces those signals keyed by place and time, never by person, and processes no personal data;
+linking them to a booking would happen in Anima, so the personal-data processing stays in the one
+node the DPIA covers. Signals on the routes into the property would be a Tacet extension, also
+**Design**. No external data about the person, and no profiling: a first-time guest is not
+recognised, but can still be anticipated from the situation they are arriving into.
+
+**Health data stays in the stay — Design.** An allergy, or a dietary restriction that reveals a
+health condition, is health data (GDPR art. 9), not a preference. It is used only when the guest
+states it for a concrete service, on explicit consent, held in working memory, and never promoted
+to a durable preference or used for inference. Keeping it for a future stay would need its own
+explicit, separate consent. The layer's expiry is a minimisation measure; it is not the legal
+basis, and the DPIA decides.
 
 The detailed schemas (signal contracts, confidence weighting, federation design) are
 deliberately private. This page states the thesis; the proof will follow the same path

@@ -42,8 +42,8 @@
   Turns covers, staffing, demand patterns, and outcomes into more reliable F&B decisions from preparation to food-waste reduction.
 
 - **Anima** – *Guest memory agent*  
-  Builds a richer understanding of guests across stays, helping teams anticipate needs without reducing hospitality to a generic profile.
-  _(Human-centered Digital Twin (HDT))_
+  A scope-gated guest memory, not a digital twin: it holds what a guest said and what happened around their stay, so teams can anticipate needs without reducing hospitality to a generic profile.
+  _It borrows the human-centered twin's design rule — support human judgement, don't replace it — without claiming the fidelity a twin implies. Canonical definition in [llms.txt](llms.txt)._
 
 - **Peritia** – *House knowledge agent*  
   Captures the house’s savoir-faire so it belongs to the property, not to whoever is on shift — the memory that leaves fastest, when a head concierge leaves and a decade of context about this neighbourhood, these suppliers, this Tuesday walks out with them. Adapted from [Lore](https://github.com/IvandeMurard/Lore), which does this in aviation maintenance under a stricter regime.
@@ -72,9 +72,9 @@ Rather than generating a static F&B forecast or a daily report, the Mesh closes 
 
 - **Measures, like a machine:** Every recommendation is stored next to its real outcome, so the system explicitly knows what it said versus what actually happened — and says so to the manager the next morning, in plain language, including when it was wrong.
 - **Understands, like a human:** Contextual reasoning grounded in each property's history, powered by a unified signal ontology that translates chaotic real-world events into structured, cross-domain context.
-- **Learns, like a network:** Per-property memory today, federated priors next, leveraging shared intelligence to give independent hotels the power of a hive.
+- **Learns, like a network:** Per-property memory today; federated priors are **Research**, with no substrate yet — the aim is to give independent hotels the power of a hive without sharing raw data.
 
-What compounds is the **Decision Ledger** — the record of decisions and their outcomes, including which manager overrode which recommendation, and who turned out to be right. **Built**: it links each recommendation to the response it got and the outcome that followed, in one auditable object rather than across several tables. The response is captured reliably today only when the manager replies with an exact accept or reject, or a corrected figure; capturing free-text replies, with a confirmation step before anything is recorded, is in progress. The project says *outcome-tracked operational history*, never *self-improving memory* — the first is checkable today, the second would have to be demonstrated. See [COGNITION](COGNITION.md).
+What compounds is the **Decision Ledger** — it records, in one auditable object, each recommendation, who or what decided on it (a manager, or an agent acting through a tool), the reason when one was given, and what actually happened afterwards. It lets a hotel check which recommendations, and which kinds of decisions, turned out well. **Built**: it links each recommendation to the response it got and the outcome that followed, in one auditable object rather than across several tables. It records and links; it does not by itself prove value or learning. The response is captured reliably today only when the manager replies with an exact accept or reject, or a corrected figure; capturing free-text replies, with a confirmation step before anything is recorded, is in progress. The project says *outcome-tracked operational history*, never *self-improving memory* — the first is checkable today, the second would have to be demonstrated. See [COGNITION](COGNITION.md).
 
 And an override is not one kind of error, which is why it gets **routed rather than averaged**: a stale fact belongs in memory, an unwritten house rule belongs in a recorded decision, a preference seen three times belongs in a policy, an unseen pattern belongs in the training corpus, and a recommendation that should never have been surfaced belongs in the filter upstream. Only one of those five is a retrain. The other four are how a system stops making the same class of mistake instead of getting better at apologizing for it — [the routing table, and its Design status, are in VISION](VISION.md).
 
@@ -102,7 +102,7 @@ flowchart TB
     %% Specialized, isolated agents
     subgraph MESH["Hospitality Mesh — isolated domain agents"]
         A["Aetherix<br/><i>F&B</i>"]
-        N["Anima<br/><i>Guest understanding</i><br/><small>Synthetic PoC</small>"]
+        N["Anima<br/><i>Guest memory</i><br/><small>Synthetic PoC</small>"]
         P["Peritia<br/><i>House knowledge</i><br/><small>Design</small>"]
         T["Tacet<br/><i>Environmental intelligence</i>"]
     end
@@ -186,7 +186,7 @@ instructions, did not, but one clean run is not proof the fault is gone: see the
 included.
 ### Core Design Principles
 
-1. **Execution nodes never orchestrate.** Perception nodes (Anima, Aetherix, Tacet) interpret signals; the bespoke Orchestrator holds all decision logic.
+1. **Execution nodes never orchestrate.** Perception nodes (Anima, Aetherix, Tacet) interpret signals; the bespoke Orchestrator holds all decision logic. **Design — target rule:** nodes do not call each other; every exchange goes through the Orchestrator, over MCP.
 2. **Glue, not replacement.** The Mesh uses a PMS‑agnostic canonical schema behind adapters. Intelligence is delivered inside existing tools (e.g., WhatsApp Daily Receipts answered with a one-word reply; tap-to-answer buttons are in progress), with zero new dashboards.
 3. **Preventing HITL fatigue.** The Orchestrator filters noise and sends only high‑significance, composite recommendations. Human approval is a prerequisite, not a differentiator; the hard part is deciding what is worth interrupting a human for. The filter sorts on **how expensive the mistake is to undo, not on the model's confidence** — confidence is the only input in that decision the model itself can influence. A prep quantity is reversible and cheap; a staffing call costs money; anything touching guest personal data cannot be un‑inferred.
 4. **Continuous Improvement (Meta‑Learner, Research).** A dual loop would optimize decision thresholds via manager feedback and autonomous comparison of predictions vs ground truth. Today, outcome capture exists only inside the F&B node. **What it must never be allowed to tune:** guardrail bounds, the red lines below, and DPIA scope. An optimizer pointed at acceptance will eventually find that the cheapest way to raise it is to widen the constraint that rejected the work — so the constraints it could weaken are the ones held outside its reach by construction, not by policy.
@@ -205,7 +205,7 @@ Digital twins are mature in banking, data centres, aerospace. In hospitality, th
 | Decision | Policies, trade‑offs, scenarios | **Not built** |
 | Guest experience | Reaction, friction, loyalty | Signal across the mesh. Anima owns its memory, **Synthetic PoC** |
 
-The decision layer is the interesting one and does not exist here, so none of this is a “decision twin”. Guest experience is not a node; it is a signal that travels across the mesh. [Manzano‑Farray et al. (2026)](https://pmc.ncbi.nlm.nih.gov/articles/PMC13078991/) model the employee to support human judgement, not replace it — the same guard applied here.
+The decision layer is the interesting one and does not exist here, so none of this is a “decision twin”. Guest experience is not a node; it is a signal that travels across the mesh. Anima is the node that holds guest memory, which is a different thing from the experience itself. [Manzano‑Farray et al. (2026)](https://pmc.ncbi.nlm.nih.gov/articles/PMC13078991/) model the employee to support human judgement, not replace it — the same guard applied here.
 ## What's built vs. what's vision
 
 This is a solo project — **built by one person, which is a real key‑person (bus‑factor) risk** for anyone relying on it. It is mitigated by tracked decisions (12 ADRs), synchronized recovery harnesses, and deterministic, reproducible pipelines — not by redundancy, and there is no SLA yet. The mesh narrative is a north star; the nodes below are built to de‑risk the architecture, but every status uses one honest label, and **Built means the code runs, not that anyone uses it yet**:
@@ -220,9 +220,9 @@ This is a solo project — **built by one person, which is a real key‑person (
 |---|---|---|
 | **Aetherix** (F&B Node) | **Built** (private, **0 real users**): ~16.5k LOC, staging on Fly.io, 12 ADRs | Case study; walkthrough on request |
 | **Aetherix — forecast** | **Shadow‑mode**: benchmarked on real public data; no manager decision delivered on it yet | Recruit benchmark (see Current focus) |
-| **Anima** (Guest Node) | **Synthetic PoC**: 4‑layer temporal memory, synthetic cohort eval, working MCP server — never in production (DPIA‑gated) | Local evals & synthetic data |
+| **Anima** (Guest memory node) | **Synthetic PoC**: 4‑layer temporal memory, synthetic cohort eval, working MCP server — never in production (DPIA‑gated) | Local evals & synthetic data |
 | **Peritia** (House knowledge agent) | **Design**: adaptation of [Lore](https://github.com/IvandeMurard/Lore) (voice AI mentor for tacit expertise in aviation maintenance) to hospitality; domain & contracts specified, not implemented | ADRs & Lore codebase |
-| **Tacet** (Environment Node) | **Built** (public): live data ingestion pipeline | [Public Repo](https://github.com/IvandeMurard/tacet-app) |
+| **Tacet** (Environment Node) | **Built** (public): live data ingestion pipeline; maintenance mode since July 2026. Processes no personal data: signals are keyed by place and time, never by person. Signals on the routes into the property: **Design** | [Public Repo](https://github.com/IvandeMurard/tacet-app) |
 | **Bespoke Orchestrator** | **Synthetic PoC**: runs in the shadow of the F&B node's daily recommendation, linked to it, never changing or sending it; run four times on staging on synthetic input; the model answered twice: the first text invented facts, the second, after a fix, did not. Combining several nodes' outputs and becoming the only way to the manager are **Design**; see the note under the diagram | [Staging run note](demo/staging-run-2026-11-19.md), architectural ADRs |
 | **Meta‑Learner & Hive priors** | **Research**: no substrate yet (the cohort‑feature table does not exist). Outcome capture exists only inside the F&B node | — |
 

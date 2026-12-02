@@ -17,8 +17,8 @@ Canonical across this repo, the execution-node repos and https://ivandemurard.co
 - Aetherix (F&B node): Built — private repo, 0 real users, staging on Fly.io.
 - Decision Ledger (one row per recommendation: context → recommendation → manager response → measured outcome): Built — inside the F&B node. Never "self-improving": the record is Built, the learning is not demonstrated.
 - Aetherix forecast: Shadow-mode — benchmarked on real public data, no manager decision delivered on it yet.
-- Tacet (environment node): Built — public repo, paused / maintenance mode since July 2026.
-- Anima (guest node): Synthetic PoC — DPIA-gated, never run on a real guest.
+- Tacet (environment node): Built — public repo, paused / maintenance mode since July 2026. Processes no personal data: signals are keyed by place and time, never by person. Extension — Design: signals on the routes into the property (rail lines, stations, airports serving it), still keyed by place, line and time; any link to a given guest would be made by Anima, never by Tacet.
+- Anima (guest memory node): Synthetic PoC — DPIA-gated, never run on a real guest. Canonical definition: a scope-gated guest memory, not a digital twin. It holds what a guest said and what happened, with a different lifetime for each layer: during the stay (requests, interactions and events stated or recorded while the guest is in house, held in working memory), after it (a short episodic tail; durable preferences only when stated or repeatedly confirmed), and before it (Design: booking data plus situational context only — local transit disruption, events, weather; no external data about the person). Health data (an allergy or a diet that reveals a condition) stays within the stay: Design. It answers one question, "who is this guest, right now?"; it informs and never decides.
 - Peritia (house-knowledge node): Design — contracts specified, not implemented.
 - Bespoke Orchestrator: Synthetic PoC — runs in the shadow of the F&B node's daily recommendation and never changes or sends it; run four times on staging on synthetic input; the model answered twice: the first text invented facts, the second, after a fix, did not. Becoming the only way to the manager is Design.
 - Meta-Learner & Hive priors: Research — no substrate yet.
@@ -31,7 +31,7 @@ One name per thing, on every surface. A surface that says something different is
 Names
 
 - Project: Hospitality Multi-agent Architecture (repository: Hospitality-Multi-agent-Architecture). "Hospitality Agentic Mesh" is the former repository name, not a current name.
-- Nodes: Aetherix (F&B node), Anima (guest node), Peritia (house-knowledge node), Tacet (environment node), Orchestrator. Use the node name, then its role in parentheses on first mention, exactly as in the list above.
+- Nodes: Aetherix (F&B node), Anima (guest memory node), Peritia (house-knowledge node), Tacet (environment node), Orchestrator. Use the node name, then its role in parentheses on first mention, exactly as in the list above.
 - Decision Ledger: one row per recommendation (context → recommendation → manager response → measured outcome). Built, inside the F&B node, 0 real users. Former names: outcome-tracked operational history, decision log, decision records. Never "self-improving".
 - Learning loop: what changes from Decision Ledger rows, always approved by a named person. Built, never run on real data. Former names: closed loop, feedback loop.
 - Operational Memory: per-hotel memory, isolated by hotel. Built. Former names: Private Memory, layer 1.
