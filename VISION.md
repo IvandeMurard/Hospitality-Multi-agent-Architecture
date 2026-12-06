@@ -165,7 +165,10 @@ observed running, and none of it is independently verified.*
 **What it is.** An AI product for B2B software companies. Per its site it connects product and
 customer data, ranks which behaviours are linked to conversion and retention, then acts through
 email, in-app messages and Slack alerts. The material read mentions no hotel and no PMS, so none of
-the three signals against the central bet is triggered.
+the three signals against the central bet is triggered. Its platform page describes the same loop
+this page ranks first (read, reason, act, then read the outcome back into the profile, with the
+evidence attached and human approval optional), and publishes no outcome figure beyond one customer
+story, so the loop alone separates nobody; what separates is the corpus it accumulates.
 
 **What is worth borrowing, and at what label.** Its unit of analysis: rank *what the system could
 do* by its measured link to the outcome, spend effort on the top, and stop promoting what shows no
