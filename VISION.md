@@ -156,6 +156,32 @@ longer a separator. Staffing and ordering as use cases. A conversational, WhatsA
 **Not decided here.** How this project positions itself against Toqan is an open owner decision.
 This section records what is known and where it comes from, not what to say about it.
 
+## An adjacent mechanic: Shiplog (not a competitor)
+
+*Read on 2026-12-06 from public material only: its home page, careers page, privacy policy and press
+coverage of its pre-seed. Everything attributed to Shiplog is company-reported. None of it was
+observed running, and none of it is independently verified.*
+
+**What it is.** An AI product for B2B software companies. Per its site it connects product and
+customer data, ranks which behaviours are linked to conversion and retention, then acts through
+email, in-app messages and Slack alerts. The material read mentions no hotel and no PMS, so none of
+the three signals against the central bet is triggered.
+
+**What is worth borrowing, and at what label.** Its unit of analysis: rank *what the system could
+do* by its measured link to the outcome, spend effort on the top, and stop promoting what shows no
+link. Transposed here the unit would be a *class of recommendation*, and the ranking would feed the
+override-routing row "a recommendation that should never have been surfaced". **Status: Research.**
+The arithmetic is against it at a single property: at one recommendation a day split across six
+classes, telling an acceptance rate of 50 % from 70 % between two classes takes about 90
+recommendations in each (80 % power, 5 % two-sided, independent binary outcomes assumed), which is
+about a year and a half of data, and there are no real users yet.
+
+**What not to copy.** Its flagship result, about 10 % of one customer's base adopting a feature
+after campaigns, is reported with no baseline and no control. Its "linked to paying" ranking is a
+correlation presented as a lever. The same ranking here would carry the same selection bias:
+managers who accept are not a random sample of managers. Any such link would be pre-registered, as
+[PROOF_PROTOCOL.md](PROOF_PROTOCOL.md) does for the rest, and stated as a link, never as a cause.
+
 ## What this page is not
 
 It doesn't say *how* the loop works — no decision-emission schema, no signal contract, no
