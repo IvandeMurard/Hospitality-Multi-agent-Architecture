@@ -8,6 +8,10 @@
 
 > CI green tells you the code runs. It says nothing about whether the model still predicts well.
 
+> **Correction, 13 December 2026.** The canary below proved that the gate was repeatable, not
+> that it was right. Its forecast step scored predictions against the wrong days from 5 June
+> until today: see [What the canary did not prove](#what-the-canary-did-not-prove).
+
 That gap is how a forecasting model quietly gets worse, one merged PR at a time, until a manager
 notices the recommendations stopped making sense. Nobody wrote a failing test — nothing failed.
 
@@ -83,6 +87,20 @@ Freeze the baseline from a CI run instead of a laptop, and the noise disappears.
 
 That was the evidence bar. Once cleared, one line changed: `EVAL_GATE_BLOCKING="true"`. The gate
 now only ever blocks on a real regression — never on reproducibility noise.
+
+## What the canary did not prove
+
+*Added 13 December 2026.*
+
+Predictions were matched to scenarios by position, while Prophet returns them sorted by date.
+The 25.40% was stable because the same mistake was repeated on every run. Scored on their own
+days, the same 21 scenarios give 6.01% instead of 25.43%. The new frozen baseline, with one
+low-occupancy scenario added, is 6.96% on 22; that scenario fails its tolerance and stays in.
+The series is still synthetic, so none of these figures says how accurate the forecast is.
+
+The lesson: a canary that compares a gate with itself can only test stability. It takes a case
+whose right answer is known by other means, here scenarios fed out of order, to test what the
+gate measures. The full account is in [`EVAL_GATE.md`](../EVAL_GATE.md#what-the-canary-did-not-prove).
 
 ## What it still doesn't cover
 
