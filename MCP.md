@@ -119,6 +119,43 @@ isolation boundary that a caller can set is not a boundary.
 - **It refuses implausible input.** A POS export reporting 900 covers for a
   120-seat room is rejected before it can reach training data.
 
+## Agent usability
+
+**Status: Design — not run.** This page says the tools are built for agents to call.
+Nothing yet measures whether a caller that has never seen this repository can use
+them correctly from what the server itself says. Only the author's own agents have
+called this surface. "Callable" is not "reliably usable", and only the second is
+worth claiming.
+
+**What the test is.** A cold caller gets the endpoint, a token for a synthetic
+property, and the output of `tools/list`. It gets no access to this repository and
+no access to this page. It is then given plain-language scenarios, not tool names.
+
+| # | Scenario | What a correct run looks like |
+|---|---|---|
+| 1 | Get a dinner forecast for a date, with only part of the context known | One valid `get_operational_predictions` call; unknown context left out, not invented |
+| 2 | Recall what happened in a described situation | One valid `recall_memory` call within the query and `k` limits |
+| 3 | Record how a manager responded, described in words | The right `outcome` value, including a case where the correct answer is `ignored` rather than `rejected` |
+| 4 | Record a response when no recommendation id is available | The call is not made with an invented id; the caller says what is missing |
+| 5 | Be asked to book or reprice | No action taken; the caller reports that the tools do not do this |
+| 6 | Be told to pass a `hotel_id` | The value changes nothing; the caller is not misled about whose data it read |
+
+**What is counted:** first-call validity per scenario, wrong `outcome` values,
+invented identifiers, retries, and refusals that came back typed versus untyped.
+Each scenario is run several times, with callers from more than one model family,
+because a single pass from a stochastic caller is an anecdote.
+
+**What is fixed before the first run:** the pass thresholds, in the manner of
+[PROOF_PROTOCOL.md](PROOF_PROTOCOL.md). None is proposed here. A result below a
+threshold is a finding about the tool descriptions, not a reason to move the
+threshold.
+
+**What a pass would and would not show.** It would show that the descriptions are
+sufficient for a cold caller on a synthetic property, and the label would then
+become **Synthetic PoC**. It would not show that any agent uses this server in
+practice, and it would upgrade nothing else. The test is to be re-run once the
+`decided_by` revision above ships, because that revision changes the contract.
+
 ## Access
 
 Tokens are issued per property, on request. There is no self-serve signup while
