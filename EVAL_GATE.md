@@ -2,6 +2,11 @@
 
 *How Aetherix's CI stops a PR that quietly makes the forecast worse — and the evidence that let it go from advisory to blocking.*
 
+> **Correction, 13 December 2026.** From its introduction on 5 June until today, the
+> forecast step of this gate scored predictions against the wrong days. It was
+> repeatable and it was wrong. Details in
+> [What the canary did not prove](#what-the-canary-did-not-prove).
+
 ## The problem
 
 CI green tells you the code runs. It says nothing about whether the model still
@@ -130,6 +135,44 @@ L-BFGS, and with the environment pinned, Prophet is deterministic. Freezing
 the baseline from a CI run rather than a local one removed the drift, and the
 gate now blocks on the only thing that was ever the point: a real regression
 (exit 1) or a broken run (exit 2), never on reproducibility noise.
+
+## What the canary did not prove
+
+*Added 13 December 2026.*
+
+The canary showed that three runs give the same number. It did not show that the
+number was right, and it was not. The forecast step matched predictions to
+scenarios by their position in the list, while Prophet returns them sorted by
+date. The scenarios were not in date order, so predictions were compared with the
+expected covers of other days. The 25.40% above comes from that mismatch.
+
+What changed once each prediction was returned to its own day, on the same
+synthetic series:
+
+| | Scenarios | Forecast MAPE |
+|---|---|---|
+| Frozen baseline before the fix | 21 | 25.43% |
+| Same scenarios, scored on their own days | 21 | 6.01% |
+| New baseline, with one low-occupancy scenario added | 22 | 6.96% |
+
+- The added scenario falls outside its tolerance. It stays in the dataset, and
+  the tolerance was not widened.
+- CI computes 6.87% where the new baseline, frozen outside CI, says 6.96%. The gap
+  is well inside the 3-point threshold; its cause has not been checked. The
+  section above credits freezing from CI with removing this kind of drift, and
+  this baseline was not frozen that way.
+- The lower figure is not an accuracy result. The series is generated from the
+  same regressors Prophet is given.
+
+While the defect was in place, the gate compared one mismatched score with
+another. It could not support the claim that a change had not made the forecast
+worse on the checked cases. A test now feeds the scenarios out of order, with two
+on the same date.
+
+Two limits this exposed are still open. A category counts as covered as soon as
+one of its scenarios passes, so the gate stayed green with 9 of 21 scenarios
+outside tolerance. And a change to the scoring script alone does not trigger the
+gate.
 
 ## What this doesn't cover yet
 
